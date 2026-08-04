@@ -1,0 +1,18 @@
+# PERF
+/perf.data
+/perf.data.old
+
+# CMake
+/build
+/install
+
+# IDE/LSP
+/.cache
+/.vscode
+/.clangd
+/compile_commands.json
+
+# MISC
+/obj
+/st
+/tags
