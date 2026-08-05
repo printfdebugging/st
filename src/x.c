@@ -69,7 +69,7 @@ static void ttysend(const Arg *);
 /* appearance
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
-static char *font   = "Iosevka Nerd Font:pixelsize=24:style=Regular:antialias=true:autohint=true";
+static char *font   = "Lilex Nerd Font:pixelsize=24:style=Regular:antialias=true:autohint=true";
 static int borderpx = 5;
 
 /*
@@ -91,7 +91,7 @@ char *vtiden = "\033[?6c";
 
 /* Kerning / character bounding-box multipliers */
 static float cwscale    = 1.0;
-static float chscale    = 1.0;
+static float chscale    = 1.15;
 wchar_t *worddelimiters = L" ";
 
 /* selection timeouts (in milliseconds) */
@@ -1164,6 +1164,7 @@ typedef struct
    int hborderpx, vborderpx;
    int ch;     /* char height */
    int cw;     /* char width  */
+   int cyo;    /* char y offset */
    int mode;   /* window state/mode flags */
    int cursor; /* cursor style */
 } TermWindow;
@@ -2123,8 +2124,9 @@ void xloadfonts(const char *fontstr, double fontsize)
    }
 
    /* Setting character width and height. */
-   win.cw = ceilf(dc.font.width * cwscale);
-   win.ch = ceilf(dc.font.height * chscale);
+   win.cw  = ceilf(dc.font.width * cwscale);
+   win.ch  = ceilf(dc.font.height * chscale);
+   win.cyo = ceilf(dc.font.height * (chscale - 1) / 2);
 
    FcPatternDel(pattern, FC_SLANT);
    FcPatternAddInteger(pattern, FC_SLANT, FC_SLANT_ITALIC);
@@ -2386,7 +2388,7 @@ int xmakeglyphfontspecs(XftGlyphFontSpec *specs, const Glyph *glyphs, int len, i
    FcCharSet *fccharset;
    int i, f, numspecs = 0;
 
-   for (i = 0, xp = winx, yp = winy + font->ascent; i < len; ++i)
+   for (i = 0, xp = winx, yp = winy + font->ascent + win.cyo; i < len; ++i)
    {
       /* Fetch rune and mode for current glyph. */
       rune = glyphs[i].u;
@@ -2418,7 +2420,7 @@ int xmakeglyphfontspecs(XftGlyphFontSpec *specs, const Glyph *glyphs, int len, i
             font     = &dc.bfont;
             frcflags = FRC_BOLD;
          }
-         yp = winy + font->ascent;
+         yp = winy + font->ascent + win.cyo;
       }
 
       if (mode & ATTR_BOXDRAW)
@@ -2657,12 +2659,12 @@ void xdrawglyphfontspecs(const XftGlyphFontSpec *specs, Glyph base, int len, int
       /* Render underline and strikethrough. */
       if (base.mode & ATTR_UNDERLINE)
       {
-         XftDrawRect(xw.draw, fg, winx, winy + dc.font.ascent + 5, width, 1);
+         XftDrawRect(xw.draw, fg, winx, winy + win.cyo + (dc.font.ascent + 3) * chscale + 1, width, 1);
       }
 
       if (base.mode & ATTR_STRUCK)
       {
-         XftDrawRect(xw.draw, fg, winx, winy + 2 * dc.font.ascent / 3, width, 1);
+         XftDrawRect(xw.draw, fg, winx, winy + win.cyo + 2 * dc.font.ascent * chscale / 3, width, 1);
       }
    }
 }
