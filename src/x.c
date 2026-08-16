@@ -187,7 +187,7 @@ const char *colorname[] = {
    [15] = "#bbc2cf", /* white   */
 
    /* special colors */
-   [256] = "#282c33", /* background */
+   [256] = "#23272e", /* background */
    [257] = "#bbc2cf", /* foreground */
    [258] = "#51afef", /* cursor */
 };
