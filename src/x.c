@@ -164,7 +164,7 @@ char *termname = "st-256color";
 unsigned int tabspaces = 8;
 
 /* bg opacity */
-float alpha             = 1.0;
+float alpha             = 0.7;
 const char *colorname[] = {
 
    /* 8 normal colors */
@@ -175,7 +175,7 @@ const char *colorname[] = {
    [4] = "#51afef", /* blue    */
    [5] = "#aa759f", /* magenta */
    [6] = "#51afef", /* cyan    */
-   [7] = "#d8dee9", /* white   */
+   [7] = "#bbc2cf", /* white   */
    /* 8 bright colors */
    [8]  = "#6b6b6b", /* black   */
    [9]  = "#c55555", /* red     */
@@ -187,7 +187,7 @@ const char *colorname[] = {
    [15] = "#bbc2cf", /* white   */
 
    /* special colors */
-   [256] = "#23272e", /* background */
+   [256] = "#000104", /* background */
    [257] = "#bbc2cf", /* foreground */
    [258] = "#51afef", /* cursor */
 };
