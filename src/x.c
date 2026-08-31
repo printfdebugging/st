@@ -164,7 +164,7 @@ char *termname = "st-256color";
 unsigned int tabspaces = 8;
 
 /* bg opacity */
-float alpha             = 0.6;
+float alpha             = 1.0;
 const char *colorname[] = {
 
    /* 8 normal colors */
