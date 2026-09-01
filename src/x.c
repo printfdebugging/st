@@ -69,7 +69,7 @@ static void ttysend(const Arg *);
 /* appearance
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
-static char *font   = "Lilex Nerd Font:pixelsize=26:style=Regular:antialias=true:autohint=true";
+static char *font   = "Lilex Nerd Font:pixelsize=24:style=Regular:antialias=true:autohint=true";
 static int borderpx = 5;
 
 /*
@@ -187,7 +187,7 @@ const char *colorname[] = {
    [15] = "#bbc2cf", /* white   */
 
    /* special colors */
-   [256] = "#000104", /* background */
+   [256] = "#121212", /* background */
    [257] = "#bbc2cf", /* foreground */
    [258] = "#51afef", /* cursor */
 };
