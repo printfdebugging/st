@@ -69,7 +69,7 @@ static void ttysend(const Arg *);
 /* appearance
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
-static char *font   = "Lilex Nerd Font:pixelsize=20:style=Bold:antialias=true:autohint=true";
+static char *font   = "CaskaydiaCove NF:pixelsize=22:style=Regular:antialias=true:autohint=true";
 static int borderpx = 5;
 
 /*
@@ -91,7 +91,7 @@ char *vtiden = "\033[?6c";
 
 /* Kerning / character bounding-box multipliers */
 static float cwscale    = 1.0;
-static float chscale    = 1.15;
+static float chscale    = 1.18;
 wchar_t *worddelimiters = L" ";
 
 /* selection timeouts (in milliseconds) */
