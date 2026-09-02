@@ -69,7 +69,7 @@ static void ttysend(const Arg *);
 /* appearance
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
-static char *font   = "CaskaydiaCove NF:pixelsize=23:style=Regular:antialias=true:autohint=true";
+static char *font   = "Lilex Nerd Font:pixelsize=21:style=Regular:antialias=true:autohint=true";
 static int borderpx = 5;
 
 /*
@@ -164,34 +164,33 @@ char *termname = "st-256color";
 unsigned int tabspaces = 8;
 
 /* bg opacity */
-float alpha             = 0.6;
+float alpha             = 1.0;
 const char *colorname[] = {
-
    /* 8 normal colors */
-   [0] = "#21242b", /* black   */
-   [1] = "#ac4242", /* red     */
-   [2] = "#98be65", /* green   */
-   [3] = "#f4bf75", /* yellow  */
-   [4] = "#51afef", /* blue    */
-   [5] = "#aa759f", /* magenta */
-   [6] = "#51afef", /* cyan    */
-   [7] = "#bbc2cf", /* white   */
-   /* 8 bright colors */
-   [8]  = "#6b6b6b", /* black   */
-   [9]  = "#c55555", /* red     */
-   [10] = "#98be65", /* green   */
-   [11] = "#feca88", /* yellow  */
-   [12] = "#51afef", /* blue    */
-   [13] = "#c28cb8", /* magenta */
-   [14] = "#51afef", /* cyan    */
-   [15] = "#bbc2cf", /* white   */
-
+   [0] = "#073642", /* black   base02 */
+   [1] = "#dc322f", /* red     */
+   [2] = "#859900", /* green   */
+   [3] = "#b58900", /* yellow  */
+   [4] = "#268bd2", /* blue    */
+   [5] = "#d33682", /* magenta */
+   [6] = "#2aa198", /* cyan    */
+   [7] = "#839496", /* white   base0 */
+   /* 8 bright colors -- canonical Solarized: these are base tones, not
+      brighter hues. See the note below before committing to it. */
+   [8]  = "#586e75", /* black   base01 */
+   [9]  = "#cb4b16", /* red     orange */
+   [10] = "#859900", /* green   */
+   [11] = "#657b83", /* yellow  base00 */
+   [12] = "#839496", /* blue    base0 */
+   [13] = "#6c71c4", /* magenta violet */
+   [14] = "#93a1a1", /* cyan    base1 */
+   [15] = "#839496", /* white   base0 */
    /* special colors */
-   [256] = "#000104", /* background */
-   [257] = "#bbc2cf", /* foreground */
-   [258] = "#51afef", /* cursor */
+   [256] = "#002b36", /* background  base03 */
+   [257] = "#839496", /* foreground  base0 */
+   [258] = "#2aa198", /* cursor      */
+   [259] = "#002b36", /* cursor glyph (reverse) */
 };
-
 /* Default colors (colorname index)
  * foreground, background, cursor */
 
@@ -2659,7 +2658,7 @@ void xdrawglyphfontspecs(const XftGlyphFontSpec *specs, Glyph base, int len, int
       /* Render underline and strikethrough. */
       if (base.mode & ATTR_UNDERLINE)
       {
-         XftDrawRect(xw.draw, fg, winx, winy + win.cyo + (dc.font.ascent + 3) * chscale + 1, width, 1);
+         XftDrawRect(xw.draw, fg, winx, winy + win.cyo + (dc.font.ascent + 2) * chscale + 1, width, 2);
       }
 
       if (base.mode & ATTR_STRUCK)
