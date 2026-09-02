@@ -168,7 +168,7 @@ float alpha             = 1.0;
 const char *colorname[] = {
    /* 8 normal colors */
    [0] = "#073642", /* black   base02 */
-   [1] = "#dc322f", /* red     */
+   [1] = "#e2703a", /* red     */
    [2] = "#859900", /* green   */
    [3] = "#b58900", /* yellow  */
    [4] = "#268bd2", /* blue    */
