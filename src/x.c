@@ -267,8 +267,8 @@ static Shortcut shortcuts[] = {
    { ShiftMask, XK_Print, printscreen, { .i = 0 } },
    { XK_ANY_MOD, XK_Print, printsel, { .i = 0 } },
 
-   { STKEY, XK_k, zoom, { .f = +1 } },
-   { STKEY, XK_j, zoom, { .f = -1 } },
+   { ControlMask, XK_equal, zoom, { .f = +1 } },
+   { ControlMask, XK_minus, zoom, { .f = -1 } },
    { STKEY, XK_l, externalpipe, { .v = copyurlcmd } },
    { STKEY, XK_u, kscrollup, { .i = -1 } },
    { STKEY, XK_d, kscrolldown, { .i = -1 } },
