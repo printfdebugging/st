@@ -3197,7 +3197,14 @@ void usage(void)
 int main(int argc, char *argv[])
 {
    // setenv("FREETYPE_PROPERTIES", "cff:no-stem-darkening=0 autofitter:no-stem-darkening=0", 1);
-   // setenv("FREETYPE_PROPERTIES", "cff:no-stem-darkening=0 " "cff:darkening-parameters=500,200,1000,140,1667,140,2333,0 " "autofitter:no-stem-darkening=0 " "autofitter:darkening-parameters=500,200,1000,140,1667,140,2333,0", 1);
+   setenv(
+       "FREETYPE_PROPERTIES", "cff:no-stem-darkening=0 "
+                              "cff:darkening-parameters=500,200,1000,140,1667,140,2333,0 "
+                              "autofitter:no-stem-darkening=0 "
+                              "autofitter:darkening-parameters=500,200,1000,140,1667,140,2333,0",
+       1
+   );
+
    xw.l = xw.t = 0;
    xw.isfixed  = False;
    xsetcursor(cursorshape);
