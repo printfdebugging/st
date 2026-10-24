@@ -185,7 +185,7 @@ const char *colorname[] = {
    [14] = "#7fdcc8", /* cyan    */
    [15] = "#a0a6ad", /* white   */
    /* special colors */
-   [256] = "#121314", /* background */
+   [256] = "#000000", /* background */
    [257] = "#a0a6ad", /* foreground */
    [258] = "#bbbebf", /* cursor */
    [259] = "#121314", /* cursor glyph (reverse) */
