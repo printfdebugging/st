@@ -2112,6 +2112,8 @@ void tsetmode(int priv, int set, const int *args, int narg)
             case 2004: /* 2004: bracketed paste mode */
                xsetmode(set, MODE_BRCKTPASTE);
                break;
+            case 2031: /* color scheme updates, which st does not send */
+               break;
             /* Not implemented mouse modes. See comments there. */
             case 1001: /* mouse highlight mode; can hang the
                      terminal by design when implemented. */
@@ -2357,6 +2359,8 @@ void csihandle(void)
                n = snprintf(buf, sizeof(buf), "\033[%i;%iR", term.c.y + 1, term.c.x + 1);
                ttywrite(buf, n, 0);
                break;
+            case 996: /* color scheme query, which st does not answer */
+               break;
             default:
                goto unknown;
          }
@@ -2392,15 +2396,28 @@ void csihandle(void)
          }
          break;
       case '>':
+         /* XTMODKEYS -- Set key modifier options, which st does not support */
+         if (csiescseq.buf[csiescseq.len - 1] == 'm')
+            break;
          switch (csiescseq.mode[1])
          {
             case 'q': /* XTVERSION -- Print terminal name and version */
                len = snprintf(buf, sizeof(buf), "\033P>|st-graphics(%s)\033\\", VERSION);
                ttywrite(buf, len, 0);
                break;
+            case 'c': /* DA2 -- Secondary Device Attributes */
+               ttywrite("\033[>0;0;0c", sizeof("\033[>0;0;0c") - 1, 0);
+               break;
             default:
                goto unknown;
          }
+         break;
+      case '$':
+         /* DECRQM -- Request mode, answered with "not recognized" */
+         if (csiescseq.mode[1] != 'p')
+            goto unknown;
+         len = snprintf(buf, sizeof(buf), "\033[%s%d;0$y", csiescseq.priv ? "?" : "", csiescseq.arg[0]);
+         ttywrite(buf, len, 0);
          break;
       case 't': /* XTWINOPS -- Window manipulation */
          switch (csiescseq.arg[0])
@@ -2522,6 +2539,8 @@ void strhandle(void)
             case 2:
                if (narg > 1)
                   xsettitle(strescseq.args[1]);
+               return;
+            case 9: /* desktop notification, which st does not show */
                return;
             case 52:
                if (narg > 2 && allowwindowops)
