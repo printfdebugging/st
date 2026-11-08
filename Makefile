@@ -21,6 +21,7 @@ CFLAGS = -I$(INCDIR) \
 			-I/usr/include/freetype2  \
 			-I/usr/include/libpng16  \
 			-I/usr/include/glib-2.0  \
+			$(shell pkg-config --cflags imlib2) \
 			-I/usr/lib64/glib-2.0/include  \
 			-DVERSION=\"1\"  \
 			-D_XOPEN_SOURCE=600 \
@@ -38,6 +39,7 @@ LDFLAGS = -L/usr/X11R6/lib \
 			 -lfreetype \
 			 -lfreetype \
 			 -lharfbuzz \
+			 $(shell pkg-config --libs imlib2 zlib) \
 			 -lgd
 
 CFILES = $(shell find $(SRCDIR) -name '*.c')

@@ -126,7 +126,7 @@ void hbtransformsegment(XftFont *xfont, const Glyph *string, hb_codepoint_t *cod
    {
       rune = string[i].u;
       mode = string[i].mode;
-      if (mode & ATTR_WDUMMY)
+      if (mode & (ATTR_WDUMMY | ATTR_IMAGE))
          rune = 0x0020;
       hb_buffer_add_codepoints(buffer, &rune, 1, 0, 1);
    }
