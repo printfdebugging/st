@@ -2903,6 +2903,8 @@ typedef struct {
 	char action;
 	/// 'q=', 1 to suppress OK response, 2 to suppress errors too.
 	int quiet;
+	/// The 'q=' value as the client sent it, 0 when the key is absent.
+	int requested_quiet;
 	/// 'f=', use 24 or 32 for raw pixel data, 100 to autodetect with
 	/// imlib2. If 'f=0', will try to load with imlib2, then fallback to
 	/// 32-bit pixel data.
@@ -3622,6 +3624,11 @@ static ImageFrame *gr_handle_transmit_command(GraphicsCommand *cmd) {
 			// This is a continuation of the previous transmission.
 			cmd->is_direct_transmission_continuation = 1;
 			cmd->image_id = frame->image->image_id;
+			// A continuation chunk carries no id of its own. A 'q=' on
+			// it replaces the setting for the rest of the upload.
+			if (cmd->requested_quiet)
+				frame->quiet = cmd->requested_quiet;
+			cmd->quiet = frame->quiet;
 			gr_append_data(frame, cmd->payload, cmd->more);
 			return frame;
 		}
@@ -3978,6 +3985,7 @@ static void gr_handle_animation_control_command(GraphicsCommand *cmd) {
 
 /// Handles a command.
 static void gr_handle_command(GraphicsCommand *cmd) {
+	cmd->requested_quiet = cmd->quiet;
 	if (!cmd->image_id && !cmd->image_number) {
 		// If there is no image id or image number, nobody expects a
 		// response, so set quiet to 2.
