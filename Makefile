@@ -11,7 +11,8 @@ OBJDIR = obj
 APPEXE = st
 
 
-CFLAGS = -I$(INCDIR) \
+CFLAGS = -O3 \
+			-I$(INCDIR) \
 			-I/usr/X11R6/include \
 			-I/usr/include/freetype2  \
 			-I/usr/include/libpng16  \
