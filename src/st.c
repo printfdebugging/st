@@ -180,7 +180,8 @@ typedef struct
    size_t len;            /* raw string length */
    char priv;
    int arg[ESC_ARG_SIZ];
-   int narg; /* nb of args */
+   int narg;  /* nb of args */
+   int colon; /* the args are separated by colons */
    char mode[2];
 } CSIEscape;
 
@@ -1419,6 +1420,7 @@ void csiparse(void)
 {
    char *p = csiescseq.buf, *np;
    long int v;
+   int sep = ';'; /* colon or semi-colon, but not both */
 
    csiescseq.narg = 0;
    if (*p == '?')
@@ -1438,7 +1440,10 @@ void csiparse(void)
          v = -1;
       csiescseq.arg[csiescseq.narg++] = v;
       p                               = np;
-      if (*p != ';' || csiescseq.narg == ESC_ARG_SIZ)
+      if (sep == ';' && *p == ':')
+         sep = ':'; /* allow override to colon once */
+      csiescseq.colon = sep == ':';
+      if (*p != sep || csiescseq.narg == ESC_ARG_SIZ)
          break;
       p++;
    }
@@ -1658,6 +1663,9 @@ int32_t tdefcolor(const int *attr, int *npar, int l)
    switch (attr[*npar + 1])
    {
       case 2: /* direct color in RGB space */
+         /* The colon form may carry a color space id before the three values, as in 2::r:g:b. */
+         if (csiescseq.colon && *npar + 5 < l)
+            *npar += 1;
          if (*npar + 4 >= l)
          {
             fprintf(stderr, "erresc(38): Incorrect number of parameters (%d)\n", *npar);
