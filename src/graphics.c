@@ -434,9 +434,9 @@ int graphics_next_redraw_delay = INT_MAX;
 // Defined in config.h
 extern const char graphics_cache_dir_template[];
 extern unsigned graphics_max_single_image_file_size;
-extern unsigned graphics_total_file_cache_size;
+extern size_t graphics_total_file_cache_size;
 extern unsigned graphics_max_single_image_ram_size;
-extern unsigned graphics_max_total_ram_size;
+extern size_t graphics_max_total_ram_size;
 extern unsigned graphics_max_total_placements;
 extern double graphics_excess_tolerance_ratio;
 extern unsigned graphics_animation_min_delay;
@@ -1349,8 +1349,8 @@ gr_get_unloadable_objects_sorted_by_score(Milliseconds now) {
 }
 
 /// Returns the limit adjusted by the excess tolerance ratio.
-static inline unsigned apply_tolerance(unsigned limit) {
-	return limit + (unsigned)(limit * graphics_excess_tolerance_ratio);
+static inline int64_t apply_tolerance(int64_t limit) {
+	return limit + (int64_t)(limit * graphics_excess_tolerance_ratio);
 }
 
 /// Checks RAM and disk cache limits and deletes/unloads some images.
