@@ -18,6 +18,7 @@ static Visual *xvis;
 
 static void drawbox(int, int, int, int, XftColor *, XftColor *, ushort);
 static void drawboxlines(int, int, int, int, XftColor *, ushort);
+static void drawhatch(int, int, int, int, XftColor *, ushort);
 
 /* public API */
 
@@ -109,6 +110,10 @@ void drawbox(int x, int y, int w, int h, XftColor *fg, XftColor *bg, ushort bd)
       XftColorAllocValue(xdpy, xvis, xcmap, &xrc, &xfc);
       XftDrawRect(xd, &xfc, x, y, w, h);
       XftColorFree(xdpy, xvis, xcmap, &xfc);
+   }
+   else if (cat == BHT)
+   {
+      drawhatch(x, y, w, h, fg, bd);
    }
    else if (cat == BRL)
    {
@@ -210,5 +215,39 @@ void drawboxlines(int x, int y, int w, int h, XftColor *fg, ushort bd)
          XftDrawRect(xd, fg, x + w2 + s, y + h2 - p, s, h - h2 + p);
          XftDrawRect(xd, fg, x + w2 - s, y + h2 - n, s, h - h2 + n);
       }
+   }
+}
+
+/* Fill the parts of the box that lie on stripes starting at shift, shift + period, and so on. */
+static void drawstripes(int x, int y, int w, int h, XftColor *fg, int shift, int period, int stroke)
+{
+   int first = x - ((x - shift) % period + period) % period;
+
+   for (int start = first; start < x + w; start += period)
+   {
+      int left = MAX(start, x), right = MIN(start + stroke, x + w);
+
+      if (left < right)
+         XftDrawRect(xd, fg, left, y, right - left, h);
+   }
+}
+
+void drawhatch(int x, int y, int w, int h, XftColor *fg, ushort bd)
+{
+   /* The pattern is laid on window coordinates, so neighbouring cells join into one. */
+   int stroke = MAX(1, DIV(MIN(w, h), 8));
+   int period = MAX(2 * stroke + 1, DIV(w, 2));
+
+   if (bd & HATCH_VERTICAL)
+      drawstripes(x, y, w, h, fg, 0, period, stroke);
+
+   for (int row = y; row < y + h; row++)
+   {
+      if ((bd & HATCH_HORIZONTAL) && row % period < stroke)
+         XftDrawRect(xd, fg, x, row, w, 1);
+      if (bd & HATCH_FALLING)
+         drawstripes(x, row, w, 1, fg, row, period, stroke);
+      if (bd & HATCH_RISING)
+         drawstripes(x, row, w, 1, fg, -row, period, stroke);
    }
 }

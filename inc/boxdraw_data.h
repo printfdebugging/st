@@ -26,6 +26,7 @@
 #define BBR (4 << 10) /* Box Block Right X/8 */
 #define BBQ (5 << 10) /* Box Block Quadrants */
 #define BRL (6 << 10) /* Box Braille (data is lower byte of U28XX) */
+#define BHT (7 << 10) /* Box Hatch, filling the whole cell */
 
 #define BBS (1 << 14) /* Box Block Shades */
 #define BDB (1 << 15) /* Box Draw is Bold */
@@ -59,7 +60,13 @@
 #define BL (1 << 2)
 #define BR (1 << 3)
 
-/* Data for U+2500 - U+259F except dashes/diagonals */
+/* (BHT) Hatch strokes: horizontal, vertical, falling diagonal, rising diagonal */
+#define HATCH_HORIZONTAL (1 << 0)
+#define HATCH_VERTICAL   (1 << 1)
+#define HATCH_FALLING    (1 << 2)
+#define HATCH_RISING     (1 << 3)
+
+/* Data for U+2500 - U+259F except dashes/diagonals, and U+25A4 - U+25A9 */
 static const unsigned short boxdata[256] = {
    /* light lines */
    [0x00] = BDL + LH,      /* light horizontal */
@@ -223,6 +230,14 @@ static const unsigned short boxdata[256] = {
    [0x91] = BBS + 1,
    [0x92] = BBS + 2,
    [0x93] = BBS + 3,
+
+   /* Squares with a fill pattern, drawn over the whole cell */
+   [0xa4] = BHT + HATCH_HORIZONTAL,
+   [0xa5] = BHT + HATCH_VERTICAL,
+   [0xa6] = BHT + HATCH_HORIZONTAL + HATCH_VERTICAL,
+   [0xa7] = BHT + HATCH_FALLING,
+   [0xa8] = BHT + HATCH_RISING,
+   [0xa9] = BHT + HATCH_FALLING + HATCH_RISING,
 
    /* U+2504 - U+250B, U+254C - U+254F: unsupported (dashes) */
    /* U+2571 - U+2573: unsupported (diagonals) */
