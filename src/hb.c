@@ -64,8 +64,15 @@ hb_font_t *hbfindfont(XftFont *match)
 
 void hbtransform(XftGlyphFontSpec *specs, const Glyph *glyphs, size_t len, int x, int y)
 {
+   static hb_codepoint_t *codepoints = NULL;
+   static size_t codepointscap       = 0;
    int start = 0, length = 1, gstart = 0;
-   hb_codepoint_t *codepoints = calloc(len, sizeof(hb_codepoint_t));
+
+   if (len > codepointscap)
+   {
+      codepointscap = len;
+      codepoints    = xrealloc(codepoints, codepointscap * sizeof(hb_codepoint_t));
+   }
 
    for (int idx = 1, specidx = 1; idx < len; idx++)
    {
@@ -110,44 +117,35 @@ void hbtransform(XftGlyphFontSpec *specs, const Glyph *glyphs, size_t len, int x
 
       specs[specidx++].glyph = codepoints[i];
    }
-
-   free(codepoints);
 }
 
 void hbtransformsegment(XftFont *xfont, const Glyph *string, hb_codepoint_t *codepoints, int start, int length)
 {
-   hb_font_t *font = hbfindfont(xfont);
+   static hb_buffer_t *buffer = NULL;
+   hb_font_t *font            = hbfindfont(xfont);
+   hb_glyph_info_t *info;
+   Rune rune;
+   int i;
+
    if (font == NULL)
       return;
 
-   Rune rune;
-   ushort mode         = USHRT_MAX;
-   hb_buffer_t *buffer = hb_buffer_create();
-   hb_buffer_set_direction(buffer, HB_DIRECTION_LTR);
-
-   /* Fill buffer with codepoints. */
-   for (int i = start; i < (start + length); i++)
+   for (i = 0; i < length; i++)
    {
-      rune = string[i].u;
-      mode = string[i].mode;
-      if (mode & (ATTR_WDUMMY | ATTR_IMAGE))
+      rune = string[start + i].u;
+      if (string[start + i].mode & (ATTR_WDUMMY | ATTR_IMAGE))
          rune = 0x0020;
-      hb_buffer_add_codepoints(buffer, &rune, 1, 0, 1);
+      codepoints[start + i] = rune;
    }
 
-   /* Shape the segment. */
+   if (buffer == NULL)
+      buffer = hb_buffer_create();
+   hb_buffer_clear_contents(buffer);
+   hb_buffer_set_direction(buffer, HB_DIRECTION_LTR);
+   hb_buffer_add_codepoints(buffer, &codepoints[start], length, 0, length);
    hb_shape(font, buffer, NULL, 0);
 
-   /* Get new glyph info. */
-   hb_glyph_info_t *info = hb_buffer_get_glyph_infos(buffer, NULL);
-
-   /* Write new codepoints. */
-   for (int i = 0; i < length; i++)
-   {
-      hb_codepoint_t gid    = info[i].codepoint;
-      codepoints[start + i] = gid;
-   }
-
-   /* Cleanup. */
-   hb_buffer_destroy(buffer);
+   info = hb_buffer_get_glyph_infos(buffer, NULL);
+   for (i = 0; i < length; i++)
+      codepoints[start + i] = info[i].codepoint;
 }
