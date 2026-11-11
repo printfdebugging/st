@@ -68,6 +68,9 @@ install: $(APPEXE) install-fontconfig
 	chmod 644 $(DESTDIR)$(MANPREFIX)/man1/st.1
 	tic -sx st.info
 
+reformat:
+	git ls-files '*.h' '*.c' '*.vert' '*.frag' ':!$(EXTERNALS)' | xargs -r $(CLANG_FORMAT) -i
+
 install-fontconfig:
 	mkdir -p $(DESTDIR)$(FONTCONFDIR)
 	cp -f fontconfig/$(FONTCONFNAME) $(DESTDIR)$(FONTCONFDIR)/$(FONTCONFNAME)
