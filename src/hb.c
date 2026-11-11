@@ -17,6 +17,8 @@ typedef struct
    hb_font_t *font;
 } HbFontMatch;
 
+#define UNSHAPED UINT32_MAX
+
 static int hbfontslen           = 0;
 static HbFontMatch *hbfontcache = NULL;
 
@@ -73,6 +75,8 @@ void hbtransform(XftGlyphFontSpec *specs, const Glyph *glyphs, size_t len, int x
       codepointscap = len;
       codepoints    = xrealloc(codepoints, codepointscap * sizeof(hb_codepoint_t));
    }
+   for (size_t i = 0; i < len; i++)
+      codepoints[i] = UNSHAPED;
 
    for (int idx = 1, specidx = 1; idx < len; idx++)
    {
@@ -106,7 +110,7 @@ void hbtransform(XftGlyphFontSpec *specs, const Glyph *glyphs, size_t len, int x
    {
       if (glyphs[i].mode & ATTR_WDUMMY)
          continue;
-      if (glyphs[i].mode & ATTR_BOXDRAW)
+      if (glyphs[i].mode & ATTR_BOXDRAW || codepoints[i] == UNSHAPED)
       {
          specidx++;
          continue;
@@ -128,6 +132,13 @@ void hbtransformsegment(XftFont *xfont, const Glyph *string, hb_codepoint_t *cod
    int i;
 
    if (font == NULL)
+      return;
+
+   /* A run of blanks at the end of a segment keeps the glyphs it already has.
+    * One blank is still shaped, so the text before it sees the same context. */
+   while (length > 1 && string[start + length - 1].u == ' ' && string[start + length - 2].u == ' ')
+      length--;
+   if (length == 1 && string[start].u == ' ')
       return;
 
    for (i = 0; i < length; i++)
