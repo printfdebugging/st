@@ -45,9 +45,13 @@ hb_font_t *hbfindfont(XftFont *match)
    }
 
    /* Font not found in cache, caching it now. */
-   hbfontcache     = realloc(hbfontcache, sizeof(HbFontMatch) * (hbfontslen + 1));
-   FT_Face face    = XftLockFace(match);
-   hb_font_t *font = hb_ft_font_create(face, NULL);
+   hbfontcache = realloc(hbfontcache, sizeof(HbFontMatch) * (hbfontslen + 1));
+   /* HarfBuzz reads the cmap and GSUB tables itself, which is much faster
+    * than asking FreeType for every glyph. */
+   FT_Face face      = XftLockFace(match);
+   hb_face_t *hbface = hb_ft_face_create_referenced(face);
+   hb_font_t *font   = hb_font_create(hbface);
+   hb_face_destroy(hbface);
    if (font == NULL)
       die("Failed to load Harfbuzz font.");
 
