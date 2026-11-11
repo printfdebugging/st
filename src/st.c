@@ -2540,6 +2540,7 @@ void strhandle(void)
                if (narg > 1)
                   xsettitle(strescseq.args[1]);
                return;
+            case 8: /* hyperlink, which st does not follow */
             case 9: /* desktop notification, which st does not show */
                return;
             case 52:
