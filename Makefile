@@ -52,7 +52,7 @@ all : $(APPEXE)
 $(APPEXE) : $(OFILES)
 	$(CC) -o $@ $(OFILES) $(LDFLAGS)
 
-$(OBJDIR)/%.o : $(SRCDIR)/%.c
+$(OBJDIR)/%.o : $(SRCDIR)/%.c $(HFILES)
 	mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
