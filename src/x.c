@@ -3305,7 +3305,6 @@ void cmessage(XEvent *e)
    else if (e->xclient.data.l[0] == xw.wmdeletewin)
    {
       ttyhangup();
-      gr_deinit();
       exit(0);
    }
 }
