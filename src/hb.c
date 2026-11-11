@@ -128,6 +128,7 @@ void hbtransformsegment(XftFont *xfont, const Glyph *string, hb_codepoint_t *cod
    static hb_buffer_t *buffer = NULL;
    hb_font_t *font            = hbfindfont(xfont);
    hb_glyph_info_t *info;
+   unsigned int glyphcount;
    Rune rune;
    int i;
 
@@ -156,7 +157,9 @@ void hbtransformsegment(XftFont *xfont, const Glyph *string, hb_codepoint_t *cod
    hb_buffer_add_codepoints(buffer, &codepoints[start], length, 0, length);
    hb_shape(font, buffer, NULL, 0);
 
-   info = hb_buffer_get_glyph_infos(buffer, NULL);
+   /* A font that joins several characters into one glyph leaves fewer glyphs
+    * than cells, and then the segment keeps the glyphs it already has. */
+   info = hb_buffer_get_glyph_infos(buffer, &glyphcount);
    for (i = 0; i < length; i++)
-      codepoints[start + i] = info[i].codepoint;
+      codepoints[start + i] = glyphcount == (unsigned int) length ? info[i].codepoint : UNSHAPED;
 }
