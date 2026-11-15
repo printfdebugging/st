@@ -100,7 +100,7 @@ char *vtiden = "\033[?6c";
 
 /* Kerning / character bounding-box multipliers */
 static float cwscale    = 1.0;
-static float chscale    = 1.2;
+static float chscale    = 1.0;
 wchar_t *worddelimiters = L" ";
 
 /* selection timeouts (in milliseconds) */
@@ -2756,7 +2756,7 @@ void xdrawglyphfontspecs(const XftGlyphFontSpec *specs, Glyph base, int len, int
       /* Render underline and strikethrough. */
       if (base.mode & ATTR_UNDERLINE && !(base.mode & ATTR_IMAGE))
       {
-         XftDrawRect(xw.draw, fg, winx, winy + win.cyo + (dc.font.ascent + 2) * chscale + 1, width, 2);
+         XftDrawRect(xw.draw, fg, winx, winy + win.cyo + (dc.font.ascent + 5) * chscale + 1, width, 2);
       }
 
       if (base.mode & ATTR_STRUCK)
