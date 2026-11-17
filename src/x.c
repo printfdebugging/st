@@ -78,7 +78,7 @@ static void toggleimages(const Arg *);
 /* appearance
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
-static char *font   = "Lilex Nerd Font:pixelsize=24:antialias=true";
+static char *font   = "Lilex Nerd Font:pixelsize=20:antialias=true";
 static int borderpx = 10;
 
 /*
@@ -100,7 +100,7 @@ char *vtiden = "\033[?6c";
 
 /* Kerning / character bounding-box multipliers */
 static float cwscale    = 1.0;
-static float chscale    = 1.0;
+static float chscale    = 1.2;
 wchar_t *worddelimiters = L" ";
 
 /* selection timeouts (in milliseconds) */
@@ -173,7 +173,7 @@ char *termname = "st-256color";
 unsigned int tabspaces = 8;
 
 /* bg opacity */
-float alpha             = 0.7;
+float alpha             = 1.0;
 const char *colorname[] = {
    /* 8 normal colors */
    [0] = "#242526", /* black   line highlight */
@@ -2756,7 +2756,7 @@ void xdrawglyphfontspecs(const XftGlyphFontSpec *specs, Glyph base, int len, int
       /* Render underline and strikethrough. */
       if (base.mode & ATTR_UNDERLINE && !(base.mode & ATTR_IMAGE))
       {
-         XftDrawRect(xw.draw, fg, winx, winy + win.cyo + (dc.font.ascent + 5) * chscale + 1, width, 2);
+         XftDrawRect(xw.draw, fg, winx, winy + win.cyo + (dc.font.ascent + 1) * chscale + 1, width, 2);
       }
 
       if (base.mode & ATTR_STRUCK)
