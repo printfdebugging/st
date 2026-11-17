@@ -100,7 +100,7 @@ char *vtiden = "\033[?6c";
 
 /* Kerning / character bounding-box multipliers */
 static float cwscale    = 1.0;
-static float chscale    = 1.2;
+static float chscale    = 1.15;
 wchar_t *worddelimiters = L" ";
 
 /* selection timeouts (in milliseconds) */
