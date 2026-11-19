@@ -173,7 +173,7 @@ char *termname = "st-256color";
 unsigned int tabspaces = 8;
 
 /* bg opacity */
-float alpha             = 1.0;
+float alpha             = 0.7;
 const char *colorname[] = {
    /* 8 normal colors */
    [0] = "#242526", /* black   line highlight */
