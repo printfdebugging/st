@@ -176,28 +176,29 @@ unsigned int tabspaces = 8;
 float alpha             = 1.0f;
 const char *colorname[] = {
    /* 8 normal colors */
-   [0] = "#242526", /* black   line highlight */
-   [1] = "#ee8585", /* red     keywords */
-   [2] = "#8cb77c", /* green   */
-   [3] = "#e5ba7d", /* yellow  theme warning */
-   [4] = "#79c0ff", /* blue    constants */
-   [5] = "#d2a8ff", /* magenta functions */
-   [6] = "#4ec9b0", /* cyan    types */
-   [7] = "#a0a6ad", /* white   text */
-   /* 8 bright colors */
-   [8]  = "#6e757d", /* black   comments */
-   [9]  = "#f4a3a3", /* red     */
-   [10] = "#a6d495", /* green   */
-   [11] = "#e5dc9c", /* yellow  */
-   [12] = "#a5d6ff", /* blue    */
-   [13] = "#e2c4ff", /* magenta */
-   [14] = "#7fdcc8", /* cyan    */
-   [15] = "#a0a6ad", /* white   */
+   [0] = "#073642", /* black   base02 */
+   [1] = "#dc322f", /* red     */
+   [2] = "#859900", /* green   */
+   [3] = "#b58900", /* yellow  */
+   [4] = "#268bd2", /* blue    */
+   [5] = "#d33682", /* magenta */
+   [6] = "#2aa198", /* cyan    */
+   [7] = "#839496", /* white   base0 */
+   /* 8 bright colors -- canonical Solarized: these are base tones, not
+      brighter hues. See the note below before committing to it. */
+   [8]  = "#586e75", /* black   base01 */
+   [9]  = "#cb4b16", /* red     orange */
+   [10] = "#859900", /* green   */
+   [11] = "#657b83", /* yellow  base00 */
+   [12] = "#839496", /* blue    base0 */
+   [13] = "#6c71c4", /* magenta violet */
+   [14] = "#93a1a1", /* cyan    base1 */
+   [15] = "#839496", /* white   base0 */
    /* special colors */
-   [256] = "#000000", /* background */
-   [257] = "#a0a6ad", /* foreground */
-   [258] = "#bbbebf", /* cursor */
-   [259] = "#121314", /* cursor glyph (reverse) */
+   [256] = "#002b36", /* background  base03 */
+   [257] = "#839496", /* foreground  base0 */
+   [258] = "#2aa198", /* cursor      */
+   [259] = "#002b36", /* cursor glyph (reverse) */
 };
 /* Default colors (colorname index)
  * foreground, background, cursor */
