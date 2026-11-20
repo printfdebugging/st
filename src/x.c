@@ -78,7 +78,7 @@ static void toggleimages(const Arg *);
 /* appearance
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
-static char *font   = "Lilex Nerd Font:pixelsize=20:antialias=true";
+static char *font   = "Lilex Nerd Font:pixelsize=24:antialias=true";
 static int borderpx = 10;
 
 /*
@@ -195,7 +195,7 @@ const char *colorname[] = {
    [14] = "#93a1a1", /* cyan    base1 */
    [15] = "#839496", /* white   base0 */
    /* special colors */
-   [256] = "#002b36", /* background  base03 */
+   [256] = "#00212b", /* background  base03 */
    [257] = "#839496", /* foreground  base0 */
    [258] = "#2aa198", /* cursor      */
    [259] = "#002b36", /* cursor glyph (reverse) */
