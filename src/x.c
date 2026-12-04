@@ -78,7 +78,7 @@ static void toggleimages(const Arg *);
 /* appearance
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
-static char *font   = "Lilex Nerd Font:pixelsize=20:antialias=true";
+static char *font   = "Lilex Nerd Font:pixelsize=24:antialias=true";
 static int borderpx = 10;
 
 /*
