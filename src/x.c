@@ -78,7 +78,7 @@ static void toggleimages(const Arg *);
 /* appearance
  * font: see http://freedesktop.org/software/fontconfig/fontconfig-user.html
  */
-static char *font   = "Lilex Nerd Font:pixelsize=26:antialias=true";
+static char *font   = "Lilex Nerd Font:pixelsize=24:antialias=true";
 static int borderpx = 10;
 
 /*
@@ -100,7 +100,7 @@ char *vtiden = "\033[?6c";
 
 /* Kerning / character bounding-box multipliers */
 static float cwscale    = 1.0;
-static float chscale    = 1.15;
+static float chscale    = 1.2;
 wchar_t *worddelimiters = L" ";
 
 /* selection timeouts (in milliseconds) */
@@ -3451,15 +3451,6 @@ void usage(void)
 
 int main(int argc, char *argv[])
 {
-   // setenv("FREETYPE_PROPERTIES", "cff:no-stem-darkening=0 autofitter:no-stem-darkening=0", 1);
-   setenv(
-       "FREETYPE_PROPERTIES", "cff:no-stem-darkening=0 "
-                              "cff:darkening-parameters=500,200,1000,140,1667,140,2333,0 "
-                              "autofitter:no-stem-darkening=0 "
-                              "autofitter:darkening-parameters=500,200,1000,140,1667,140,2333,0",
-       1
-   );
-
    xw.l = xw.t = 0;
    xw.isfixed  = False;
    xsetcursor(cursorshape);
