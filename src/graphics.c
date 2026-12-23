@@ -1962,6 +1962,15 @@ Imlib_Image gr_create_scaled_image_object(ImagePlacement *placement,
 						 pixmap_w, pixmap_h);
 }
 
+/// Returns whether any frame of the image is composed onto `frame`.
+static int gr_is_background_frame(ImageFrame *frame) {
+	foreach_frame(*frame->image, other, {
+		if (other->background_frame_index == frame->index)
+			return 1;
+	});
+	return 0;
+}
+
 /// Creates a pixmap for the frame of an image placement. The pixmap contains
 /// the image data correctly scaled and fit to the box defined by the number of
 /// rows/columns of the image placement and the provided cell dimensions in
@@ -2066,6 +2075,13 @@ Pixmap gr_load_pixmap(ImagePlacement *placement, int frameidx, int cw, int ch) {
 	gr_set_frame_pixmap(placement, frameidx, pixmap);
 	images_ram_size += gr_placement_single_frame_ram_size(placement);
 	debug_loaded_pixmaps_counter++;
+
+	// Drawing needs only the pixmap from now on, so free the decoded frame.
+	// It is loaded again from the cache file if another pixmap is needed,
+	// e.g. after a font size change. Keep it if other frames are composed
+	// onto it, or if there is no file to load it from.
+	if (frame->disk_size != 0 && !gr_is_background_frame(frame))
+		gr_unload_frame(frame);
 
 	Milliseconds loading_end = gr_now_ms();
 	GR_LOG("After loading placement %u/%u frame %d ram: %ld KiB  (+ %u "
