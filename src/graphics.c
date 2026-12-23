@@ -3464,6 +3464,51 @@ static void gr_delete_tmp_file(const char *filename) {
 	unlink(filename);
 }
 
+/// Copies the contents of the file `src` to `dst`. Returns 1 on success. On
+/// failure deletes `dst`, sets errno and returns 0.
+static int gr_copy_file(const char *src, const char *dst) {
+	static char buf[256 * 1024];
+	int in = open(src, O_RDONLY | O_CLOEXEC);
+	if (in == -1)
+		return 0;
+	int out = open(dst, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0600);
+	if (out == -1) {
+		int err = errno;
+		close(in);
+		errno = err;
+		return 0;
+	}
+
+	int err = 0;
+	while (!err) {
+		ssize_t len = read(in, buf, sizeof(buf));
+		if (len == 0)
+			break;
+		if (len < 0) {
+			if (errno != EINTR)
+				err = errno;
+			continue;
+		}
+		for (ssize_t done = 0; done < len && !err;) {
+			ssize_t n = write(out, buf + done, len - done);
+			if (n >= 0)
+				done += n;
+			else if (errno != EINTR)
+				err = errno;
+		}
+	}
+
+	close(in);
+	if (close(out) != 0 && !err)
+		err = errno;
+	if (err) {
+		remove(dst);
+		errno = err;
+		return 0;
+	}
+	return 1;
+}
+
 /// Copy the image file `frame->original_filename` to the cache directory. This
 /// is done when the image is transmitted via file transfer, or when we have
 /// evicted the image from the disk cache and need to restore it.
@@ -3527,41 +3572,21 @@ static void gr_copy_imagefile(ImageFrame *frame, GraphicsCommand *cmd) {
 	frame->original_file_mtime = st.st_mtime;
 
 	gr_make_sure_tmpdir_exists();
-	// Build the filename for the cached copy of the file.
+	// Copy the file to the temporary cache dir.
 	char cache_filename[MAX_FILENAME_SIZE];
 	gr_get_frame_filename(frame, cache_filename, MAX_FILENAME_SIZE);
-	// We will create a symlink to the original file, and
-	// then copy the file to the temporary cache dir. We do
-	// this symlink trick mostly to be able to use cp for
-	// copying, and avoid escaping file name characters when
-	// calling system at the same time.
-	char tmp_filename_symlink[MAX_FILENAME_SIZE + 4] = {0};
-	strcat(tmp_filename_symlink, cache_filename);
-	strcat(tmp_filename_symlink, ".sym");
-	char command[MAX_FILENAME_SIZE + 256];
-	size_t len = snprintf(command, MAX_FILENAME_SIZE + 255, "cp '%s' '%s'",
-			      tmp_filename_symlink, cache_filename);
-
-	if (len > MAX_FILENAME_SIZE + 255 ||
-	    symlink(frame->original_filename, tmp_filename_symlink) ||
-	    system(command) != 0) {
-		fprintf(stderr,
-			"Could not copy the image "
-			"%s (symlink %s) to %s",
+	if (!gr_copy_file(frame->original_filename, cache_filename)) {
+		fprintf(stderr, "Could not copy the image %s to %s: %s\n",
 			sanitized_filename(frame->original_filename),
-			tmp_filename_symlink, cache_filename);
+			cache_filename, strerror(errno));
 		if (cmd)
 			gr_reporterror_cmd(cmd, "EBADF: could not copy the "
 						"image to the cache dir");
 		frame->status = STATUS_UPLOADING_ERROR;
 		frame->uploading_failure = ERROR_CANNOT_COPY_FILE;
-		// Delete the symlink.
-		unlink(tmp_filename_symlink);
 		return;
 	}
 
-	// Delete the symlink.
-	unlink(tmp_filename_symlink);
 	// Set the status and update disk size variables.
 	frame->status = STATUS_UPLOADING_SUCCESS;
 	frame->disk_size = st.st_size;
